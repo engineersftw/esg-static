@@ -45,7 +45,7 @@ const { page } = Astro.props;
       }
       ul li * {
         text-decoration: none;
-        transition: 0.2s ease;
+        transition: color 0.15s ease-out;
       }
       ul li a {
         display: block;
@@ -70,11 +70,6 @@ const { page } = Astro.props;
         object-fit: contain;
         border-radius: 12px;
         margin-bottom: 0.5rem;
-        transition: 0.2s ease;
-      }
-
-      .orgImage:hover {
-        box-shadow: var(--box-shadow);
       }
       @media (max-width: 720px) {
         ul {

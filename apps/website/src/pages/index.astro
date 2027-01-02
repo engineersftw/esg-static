@@ -26,20 +26,18 @@ const content = videos.slice(0, 9);
       }
       .button {
         display: inline-block;
-        padding: 0.9em 2.2em;
+        padding: 0.7em 1.5em;
         color: var(--on-accent);
-        font-size: 1.15em;
+        font-size: 1em;
         font-weight: 700;
         text-decoration: none;
         background: var(--accent);
-        border-radius: 999px;
-        box-shadow: 0 4px 14px rgba(var(--black), 20%);
-        transition: 0.2s ease;
+        border-radius: 8px;
+        transition: background-color 0.15s ease-out;
       }
       .button:hover,
       .button:focus-visible {
         background: var(--accent-dark);
-        transform: translateY(-2px);
       }
       @media (max-width: 720px) {
         .button {
@@ -51,13 +49,13 @@ const content = videos.slice(0, 9);
   <body>
     <Header />
     <main>
-      <h1>Welcome to Engineers.SG</h1>
+      <h1>Tech meetups and conferences in Singapore</h1>
       <section>
         <ul class="video-grid">
           {content.map((video, i) => <VideoCard video={video} featured={i === 0} />)}
         </ul>
         <div class="more">
-          <a href="/videos" class="button">More videos <span aria-hidden="true">→</span></a>
+          <a href="/videos" class="button">More videos</a>
         </div>
       </section>
     </main>
