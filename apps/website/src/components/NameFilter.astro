@@ -20,7 +20,7 @@ const { kind, label, source } = Astro.props;
 
 <div class="name-filter" data-name-filter data-kind={kind} data-label={label} data-source={source}>
   <label for="name-filter-input" class="sr-only">Filter {label} by name</label>
-  <input id="name-filter-input" type="search" placeholder={`Filter ${label} by name…`} autocomplete="off" maxlength="100" />
+  <input id="name-filter-input" type="search" placeholder={`Filter ${label} by name`} autocomplete="off" maxlength="100" />
   <p class="name-filter-status" aria-live="polite"></p>
 </div>
 

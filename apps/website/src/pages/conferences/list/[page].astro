@@ -43,7 +43,7 @@ const { page } = Astro.props;
       }
       ul li * {
         text-decoration: none;
-        transition: 0.2s ease;
+        transition: color 0.15s ease-out;
       }
       ul li a {
         display: block;
@@ -69,11 +69,6 @@ const { page } = Astro.props;
         background-color: rgb(var(--gray-light));
         border-radius: 12px;
         margin-bottom: 0.5rem;
-        transition: 0.2s ease;
-      }
-
-      .playlistImage:hover {
-        box-shadow: var(--box-shadow);
       }
       @media (max-width: 720px) {
         ul {

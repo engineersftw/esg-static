@@ -5,23 +5,23 @@
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
+	--accent: #c2410c;
+	--accent-dark: #9a3412;
+	--black: 24, 21, 18;
+	--gray: 107, 101, 92;
+	--gray-light: 236, 233, 227;
+	--gray-dark: 38, 35, 31;
 	--orange: #f26a1b;
-	--bg: #fff;
+	--bg: #f9f7f3;
 	--on-accent: #fff;
-	--gray-gradient: rgba(var(--gray-light), 50%), var(--bg);
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	--box-shadow: 0 1px 2px rgb(0 0 0 / 5%), 0 8px 24px rgb(0 0 0 / 6%);
 	color-scheme: light dark;
 }
-/* --orange is the secondary accent: hover states, the active nav underline and the header stripe. It is
-   used on text only on hover, since it is too light for body text on white. */
+/* One accent, orange: --accent is the darker shade for links, buttons and anything with text on it
+   (4.5:1 on the page and with white text on it). --orange is the same hue, lighter, for decoration only
+   (header stripe, active nav underline, hover colors, text selection); it is too light for body text on
+   the light page. Surfaces are a tinted neutral (warm paper in light, graphite in dark), so the accent is
+   the only color in the chrome. */
 /* Dark mode: the same variables, flipped (the RGB triplets keep their roles: --black is the heading
    color, --gray-light the card background), with a lighter --accent so links and buttons keep their
    contrast on a dark page. It follows the browser's setting until the header's toggle sets
@@ -32,32 +32,30 @@
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme='light']) {
-		--accent: #8c9aff;
-		--accent-dark: #b3bcff;
+		--accent: #ff9a4d;
+		--accent-dark: #ffb98a;
 		--orange: #ff9a4d;
-		--on-accent: #0f1219;
-		--black: 241, 243, 247;
-		--gray: 148, 163, 196;
-		--gray-light: 38, 44, 58;
-		--gray-dark: 214, 219, 230;
-		--bg: #0f1219;
-		--box-shadow:
-			0 2px 6px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 40%), 0 16px 32px rgb(0 0 0 / 40%);
+		--on-accent: #141415;
+		--black: 237, 237, 237;
+		--gray: 161, 161, 166;
+		--gray-light: 35, 35, 37;
+		--gray-dark: 222, 222, 226;
+		--bg: #141415;
+		--box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
 	}
 }
 :root[data-theme='dark'] {
 	color-scheme: dark;
-	--accent: #8c9aff;
-	--accent-dark: #b3bcff;
+	--accent: #ff9a4d;
+	--accent-dark: #ffb98a;
 	--orange: #ff9a4d;
-	--on-accent: #0f1219;
-	--black: 241, 243, 247;
-	--gray: 148, 163, 196;
-	--gray-light: 38, 44, 58;
-	--gray-dark: 214, 219, 230;
-	--bg: #0f1219;
-	--box-shadow:
-		0 2px 6px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 40%), 0 16px 32px rgb(0 0 0 / 40%);
+	--on-accent: #141415;
+	--black: 237, 237, 237;
+	--gray: 161, 161, 166;
+	--gray-light: 35, 35, 37;
+	--gray-dark: 222, 222, 226;
+	--bg: #141415;
+	--box-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
 }
 @font-face {
 	font-family: 'Atkinson';
@@ -78,12 +76,11 @@ body {
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: var(--bg) linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background: var(--bg);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 20px;
+	font-size: 18px;
 	line-height: 1.7;
 }
 main {
@@ -103,19 +100,20 @@ h6 {
 	line-height: 1.2;
 }
 h1 {
-	font-size: 3.052em;
+	font-size: 2.2em;
+	margin-bottom: 1rem;
 }
 h2 {
-	font-size: 2.441em;
+	font-size: 1.75em;
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.5em;
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1.25em;
 }
 h5 {
-	font-size: 1.25em;
+	font-size: 1.1em;
 }
 strong,
 b {
@@ -125,7 +123,7 @@ a {
 	color: var(--accent);
 }
 a:hover {
-	color: var(--orange);
+	color: var(--accent-dark);
 }
 ::selection {
 	background: var(--orange);
@@ -176,7 +174,7 @@ hr {
 }
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 17px;
 	}
 	main {
 		padding: 1em;
@@ -219,7 +217,6 @@ hr {
 	object-fit: cover;
 	border-radius: 12px;
 	background: rgb(var(--gray-light));
-	transition: box-shadow 0.2s ease;
 }
 .video-card-duration {
 	position: absolute;
@@ -238,22 +235,20 @@ hr {
 	margin: 0;
 	color: rgb(var(--black));
 	line-height: 1.2;
-	transition: color 0.2s ease;
+	transition: color 0.15s ease-out;
 }
 .video-card.featured .video-card-title {
-	font-size: 2.369rem;
+	font-size: 2rem;
 	line-height: 1.1;
 }
 .video-card-meta {
 	margin: 0.25em 0 0;
 	color: rgb(var(--gray));
 	font-size: 0.9em;
+	font-variant-numeric: tabular-nums;
 }
 .video-card a:hover .video-card-title {
 	color: var(--orange);
-}
-.video-card a:hover .video-card-image {
-	box-shadow: var(--box-shadow);
 }
 @media (max-width: 720px) {
 	.video-grid {
