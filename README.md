@@ -29,7 +29,7 @@ The old Rails database (Heroku Postgres, now retired) was exported once to `outp
 
 ## Getting started
 
-You need Node 24 (`.nvmrc` pins 24.21.0, the current LTS) and pnpm 10. `apps/website/.nvmrc` pins the same version for the Cloudflare Pages build, which only looks in the site's root directory, so keep the two in step.
+You need Node 24 (`.nvmrc` pins 24.21.0, the current LTS) and pnpm 12. `apps/website/.nvmrc` pins the same version for the Cloudflare Pages build, which only looks in the site's root directory, so keep the two in step.
 
 ```bash
 nvm use
