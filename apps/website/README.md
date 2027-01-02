@@ -6,7 +6,7 @@ There is no database or server. Every page is built ahead of time from Markdown 
 
 ## Getting started
 
-You need Node 24 (the repo's `.nvmrc` pins 24.21.0) and pnpm 10. This app is one package of a pnpm workspace, so install from the **repository root**:
+You need Node 24 (the repo's `.nvmrc` pins 24.21.0) and pnpm 12. This app is one package of a pnpm workspace, so install from the **repository root**:
 
 ```bash
 nvm use            # picks up .nvmrc
